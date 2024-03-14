@@ -3,6 +3,8 @@
 ## For debugging in VS code
 
 Add a `launch.json` file under your `.vscode` folder of your workspace with the following
+Remember `launch.json` does not work from within subfolders
+In that case move the file to the root of the workspace and update the paths as necessary
 
 ```json
 {
@@ -16,7 +18,8 @@ Add a `launch.json` file under your `.vscode` folder of your workspace with the 
       "preLaunchTask": "npm: build - rock-paper-wizard-server",
       "outFiles": ["${workspaceFolder}/build/**/*.js"],
       "skipFiles": ["<node_internals>/**", "node_modules/**"],
-      "console": "integratedTerminal"
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
     }
   ]
 }
